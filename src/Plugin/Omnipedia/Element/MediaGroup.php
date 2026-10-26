@@ -5,21 +5,22 @@ declare(strict_types=1);
 namespace Drupal\omnipedia_media\Plugin\Omnipedia\Element;
 
 use Drupal\ambientimpact_core\Utility\AttributeHelper;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Template\Attribute;
+use Drupal\omnipedia_content\Attribute\OmnipediaElement;
 use Drupal\omnipedia_content\Plugin\Omnipedia\Element\OmnipediaElementBase;
 use Symfony\Component\DomCrawler\Crawler;
 
 /**
  * Media group element.
- *
- * @OmnipediaElement(
- *   id               = "media_group",
- *   html_element     = "media-group",
- *   render_children  = false,
- *   title            = @Translation("Media group"),
- *   description      = @Translation("Media group element.")
- * )
  */
+#[OmnipediaElement(
+  id: 'media_group',
+  html_element: 'media-group',
+  render_children: false,
+  title: new TranslatableMarkup('Media group'),
+  description: new TranslatableMarkup('Media group element.'),
+)]
 class MediaGroup extends OmnipediaElementBase {
 
   /**

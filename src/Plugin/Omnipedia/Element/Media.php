@@ -6,10 +6,12 @@ namespace Drupal\omnipedia_media\Plugin\Omnipedia\Element;
 
 use Drupal\Component\Utility\Crypt;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\Core\Template\Attribute;
-use Drupal\omnipedia_content\PluginManager\OmnipediaElementManagerInterface;
+use Drupal\omnipedia_content\Attribute\OmnipediaElement;
 use Drupal\omnipedia_content\Plugin\Omnipedia\Element\OmnipediaElementBase;
+use Drupal\omnipedia_content\PluginManager\OmnipediaElementManagerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -18,14 +20,13 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * This essentially acts as a converter from a more human friendly format - a
  * <media> element that looks up the provided media entity name - which then
  * renders the found media entity.
- *
- * @OmnipediaElement(
- *   id           = "media",
- *   html_element = "media",
- *   title        = @Translation("Media"),
- *   description  = @Translation("Media element.")
- * )
  */
+#[OmnipediaElement(
+  id: 'media',
+  html_element: 'media',
+  title: new TranslatableMarkup('Media'),
+  description: new TranslatableMarkup('Media element.'),
+)]
 class Media extends OmnipediaElementBase {
 
   /**
